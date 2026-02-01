@@ -1,0 +1,58 @@
+{
+  "name": "minecraft-log-sentinel",
+  "version": "1.0.0",
+  "description": "Desktop application for monitoring Minecraft logs with native Windows notifications",
+  "main": "dist/main.js",
+  "author": "Minecraft Log Sentinel",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "npm run build:main && concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "npm run build:main && vite build",
+    "build:main": "node scripts/build-main.cjs",
+    "build:win": "npm run build && electron-builder --win",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3",
+    "electron-store": "^8.1.0",
+    "lucide-react": "^0.263.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.5.0",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.14",
+    "concurrently": "^8.2.2",
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.3",
+    "esbuild": "^0.19.12",
+    "postcss": "^8.4.27",
+    "tailwindcss": "^3.3.3",
+    "typescript": "^5.0.2",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.minecraft-log-sentinel.app",
+    "productName": "Minecraft Log Sentinel",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
